@@ -21,7 +21,22 @@ input[type=text], input[type=number], select, textarea {
 }
 input[type=number] { width: 80px; }
 textarea { width: 100%; resize: vertical; font-family: Consolas, monospace; font-size: 12px; }
-input[type=range] { width: 100%; accent-color: #d9a441; }
+/* Range sliders: thin track filled up to the value (--pct is set from settings.ts), round thumb. */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 2px 0; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, #d9a441 var(--pct, 50%), #33333d var(--pct, 50%)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px;
+  border-radius: 50%; background: #17171c; border: 2px solid #d9a441; transition: transform 0.1s; }
+input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+input[type=range]:focus { outline: none; }
+input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.35); }
+
+/* Scrollbars: slim and dark instead of the default Windows ones. */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #34343e; border-radius: 4px; border: 2px solid #17171c; }
+::-webkit-scrollbar-thumb:hover { background: #4a4a56; }
+::-webkit-scrollbar-corner { background: transparent; }
 .check { display: flex; gap: 8px; align-items: center; margin: 6px 0; cursor: pointer; }
 .check input { accent-color: #d9a441; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }

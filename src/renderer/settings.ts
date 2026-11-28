@@ -31,6 +31,17 @@ function patch(values: Record<string, unknown>) {
 }
 
 /** Sliders fire many events: send appearance changes at most every 60 ms. */
+/** Fills a range slider's track up to its value (see input[type=range] in settings.css). */
+function stPaintRange(el: HTMLInputElement) {
+  const min = parseFloat(el.min || '0'), max = parseFloat(el.max || '100');
+  const pct = max > min ? ((parseFloat(el.value) - min) / (max - min)) * 100 : 0;
+  el.style.setProperty('--pct', `${Math.max(0, Math.min(100, pct))}%`);
+}
+document.addEventListener('input', (e) => {
+  const t = e.target as HTMLInputElement;
+  if (t && t.type === 'range') stPaintRange(t);
+});
+
 function patchAppearance(values: Partial<Appearance>) {
   Object.assign(stPendingAppearance, values);
   applyAppearance({ ...stSnap.settings.appearance, ...stPendingAppearance }, $('#preview'));
@@ -260,6 +271,7 @@ function stRender() {
   for (const key of ST_RANGES) {
     const el = $(`#ap-${key}`) as HTMLInputElement;
     if (document.activeElement !== el) el.value = String(a[key]);
+    stPaintRange(el);
     stSetLabel(key, a[key] as number);
   }
   for (const key of ST_COLORS) {
