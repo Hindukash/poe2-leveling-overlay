@@ -245,17 +245,16 @@ function setClickThrough(on: boolean) {
   broadcast();
 }
 
-/** Resize a frameless overlay window from code (Apply button or corner grip).
- *  Windows ignores size changes on non-resizable windows, so allow it for the call,
- *  and save the result ourselves: 'resized' only fires for OS-driven resizes. */
+/** Resize a frameless overlay window from code (Apply button or corner grip), and save the
+ *  result ourselves: 'resized' only fires for OS-driven resizes. The window stays
+ *  non-resizable: making a transparent window resizable, even briefly, can break its
+ *  transparency on Windows (solid background whatever the opacity setting). */
 function setWindowSize(win: BrowserWindow | null, width: number, height: number, key: 'overlayBounds' | 'treeBounds') {
   if (!win || win.isDestroyed()) return null;
   if (!Number.isFinite(width) || !Number.isFinite(height)) return win.getBounds();
   const [minW, minH] = win.getMinimumSize();
   const b = win.getBounds();
-  win.setResizable(true);
   win.setBounds({ x: b.x, y: b.y, width: Math.max(minW, Math.round(width)), height: Math.max(minH, Math.round(height)) });
-  win.setResizable(false);
   const nb = win.getBounds();
   store.update((st) => { st[key] = nb; });
   return { width: nb.width, height: nb.height };
