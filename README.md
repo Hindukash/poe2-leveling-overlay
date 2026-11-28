@@ -24,7 +24,7 @@ Download **`PoE2-Leveling-Overlay-Setup-<version>.exe`** from the repository's *
 
 **Uninstall:** Windows Settings → Apps → *PoE2 Leveling Overlay* → Uninstall. Your settings, characters and recordings stay in `%APPDATA%\PoE2 Leveling Overlay` in case you reinstall. Delete that folder too for a full clean-up.
 
-**Publishing a new version (for the developer):** bump `version` in `package.json`, commit, then push a tag like `v0.2.1`. GitHub Actions builds the installer on Windows and publishes the release; installed apps pick it up automatically.
+**Publishing a new version (for the developer):** bump `version` in `package.json` and push to `main`. GitHub Actions builds the installer on Windows and publishes it as release `v<version>`; installed apps pick it up automatically.
 
 ## First-time setup from source (Windows)
 

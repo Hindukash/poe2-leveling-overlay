@@ -1,11 +1,13 @@
 # Builds the Windows installer and publishes it as a GitHub Release.
-# Run it by pushing a version tag (e.g. v0.2.1), or by hand from the Actions tab.
-# The installed app checks these releases and updates itself.
+# Runs when package.json (the version) or this file changes on main, or by hand from the
+# Actions tab. electron-builder tags the release v<version>; an already-published version is
+# skipped. The installed app checks these releases and updates itself.
 name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json', '.github/workflows/release.yml']
   workflow_dispatch:
 
 permissions:
