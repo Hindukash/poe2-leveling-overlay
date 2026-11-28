@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Passive tree</title>
+  <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="tree.css">
+</head>
+<body>
+  <div class="panel">
+    <header class="drag">
+      <div class="row top">
+        <button class="nodrag icon" id="specPrev" title="Previous tree">‹</button>
+        <div class="act-title" id="specTitle">Passive tree</div>
+        <button class="nodrag icon" id="specNext" title="Next tree">›</button>
+        <button class="nodrag chip" id="specAuto" title="Pick the tree that fits your act and level">Auto</button>
+        <span class="spacer"></span>
+        <button class="nodrag icon" id="btnList" title="Show notables list">☰</button>
+        <button class="nodrag icon" id="btnFit" title="Zoom to your nodes">⤢</button>
+        <button class="nodrag icon" id="btnClose" title="Hide">✕</button>
+      </div>
+      <div class="row meta legend">
+        <span><i class="sw kept"></i>Already taken</span>
+        <span><i class="sw added"></i>New in this tree</span>
+        <span class="spacer"></span>
+        <span class="muted">Scroll to zoom, drag to move</span>
+      </div>
+    </header>
+    <div class="tree-body">
+      <div id="viewport" class="viewport nodrag"><div class="empty" id="treeEmpty">Loading…</div></div>
+      <aside id="list" class="list hidden"></aside>
+    </div>
+    <div class="grip nodrag" id="grip" title="Drag to resize"></div>
+  </div>
+  <style id="treeStyle"></style>
+  <script src="js/common.js"></script>
+  <script src="js/tree.js"></script>
+</body>
+</html>

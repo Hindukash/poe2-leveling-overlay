@@ -1,0 +1,60 @@
+{
+  "name": "poe2-leveling-overlay",
+  "version": "0.2.0",
+  "description": "Lightweight Path of Exile 2 leveling overlay: act guide, build import, quest rewards, full appearance control.",
+  "main": "dist/main/main.js",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node dist/tests/run.js",
+    "smoke": "npm run build && electron dist/tests/smoke.js",
+    "dist": "npm run build && electron-builder --win nsis",
+    "release": "npm run build && electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.8.11",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "electron": "28.3.0",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.4.0"
+  },
+  "build": {
+    "appId": "local.poe2.leveling.overlay",
+    "productName": "PoE2 Leveling Overlay",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build-icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PoE2 Leveling Overlay",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "PoE2-Leveling-Overlay-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PoE2-Leveling-Overlay-Portable-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Hindukash",
+      "repo": "poe2-leveling-overlay",
+      "releaseType": "release"
+    }
+  }
+}

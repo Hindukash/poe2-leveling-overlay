@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>PoE2 Leveling Overlay</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <div class="panel" id="panel">
+    <header class="drag">
+      <div class="row top">
+        <button class="nodrag icon" id="actPrev" title="Previous act">‹</button>
+        <div class="act-title" id="actTitle">Act 1</div>
+        <button class="nodrag icon" id="actNext" title="Next act">›</button>
+        <span id="recDot" class="rec hidden" title="Recording this session">● REC</span>
+        <span class="spacer"></span>
+        <button class="nodrag icon" id="btnTree" title="Passive tree">⌘</button>
+        <button class="nodrag icon" id="btnSettings" title="Settings">⚙</button>
+        <button class="nodrag icon" id="btnHide" title="Hide overlay">✕</button>
+      </div>
+      <div class="row meta">
+        <span id="zoneLabel" class="muted">Waiting for zone…</span>
+        <span class="spacer"></span>
+        <button class="nodrag charbtn" id="charBtn" title="Switch character"></button>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <nav class="tabs nodrag">
+        <button data-tab="guide">Guide</button>
+        <button data-tab="gems">Gems</button>
+        <button data-tab="notes">Notes</button>
+        <button data-tab="rewards">Rewards</button>
+      </nav>
+    </header>
+    <div id="charMenu" class="charmenu nodrag hidden"></div>
+    <div id="banner" class="banner hidden"></div>
+    <main id="content" class="content"></main>
+    <div class="grip nodrag" id="grip" title="Drag to resize"></div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/overlay.js"></script>
+</body>
+</html>

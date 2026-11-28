@@ -1,0 +1,79 @@
+{
+  "source": "Adapted from XileHUD (GPL-3.0) quest passives helper",
+  "acts": [
+    {
+      "title": "Act 1",
+      "summary": "+4 passive skill points, +10% cold resistance, 30 spirit, +20 maximum life.",
+      "steps": [
+        { "id": "a1-clearfell", "text": "Clearfell: kill Beira of the Rotten Pack for +10% cold resistance.", "tags": ["Resistance"] },
+        { "id": "a1-hunting", "text": "Hunting Grounds: kill Crowbell for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a1-freythorn", "text": "Freythorn: kill The King in the Mist for +30 spirit.", "notes": ["Summon him by completing Ritual encounters.", "Drops a guaranteed Uncut Spirit Gem on first kill."], "tags": ["Spirit"] },
+        { "id": "a1-ogham-farmlands", "text": "Ogham Farmlands: find Una's Lute and deliver it to Una for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a1-ogham-village", "text": "Ogham Village: deliver the Smithing Tools to Renly to unlock the Salvaging Bench.", "tags": ["Other"] },
+        { "id": "a1-manor", "text": "Ogham Manor: kill Candlemass, the Living Rite for +20 maximum life.", "notes": ["Wake him up by clicking the Psalm of Madness."], "tags": ["Life"] }
+      ]
+    },
+    {
+      "title": "Act 2",
+      "summary": "+4 passive skill points, +10% lightning resistance and a bonus of your choice.",
+      "steps": [
+        { "id": "a2-keth", "text": "Keth: kill Kabala, Constrictor Queen for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a2-kabala-relic", "text": "The Bone Pits and Keth: find the Kabala and Sun Clan relics for the Valley of the Titans.", "tags": ["Other"] },
+        { "id": "a2-valley", "text": "Valley of the Titans: place both relics at the altar and choose a bonus (swappable later).", "notes": ["30% increased Charm Charges gained, +1 Charm Slot.", "30% increased Charm Effect Duration, +1 Charm Slot."], "tags": ["Other"] },
+        { "id": "a2-deshar", "text": "Deshar: deliver the Final Letter to Shambrin for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a2-spires", "text": "The Spires of Deshar: click the Sisters of Garukhan shrine for +10% lightning resistance.", "tags": ["Resistance"] }
+      ]
+    },
+    {
+      "title": "Act 3",
+      "summary": "+4 passive skill points, +10% fire resistance, 30 spirit and a bonus of your choice.",
+      "steps": [
+        { "id": "a3-sandswept", "text": "Sandswept Marsh: click the basket at the Orok campfire for a guaranteed Lesser Jeweller's Orb.", "tags": ["Other"] },
+        { "id": "a3-jungle", "text": "Jungle Ruins: kill Mighty Silverfist for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a3-bog", "text": "The Azak Bog: kill Ignagduk, the Bog Witch for +30 spirit.", "notes": ["Drops a guaranteed Uncut Spirit Gem on first kill."], "tags": ["Spirit"] },
+        { "id": "a3-venom", "text": "The Venom Crypts: deliver the Venom Vial to Servi and choose one bonus (permanent).", "notes": ["25% increased Stun Threshold.", "30% increased Elemental Ailment Threshold.", "25% increased Mana Regeneration Rate."], "tags": ["Other"] },
+        { "id": "a3-machinarium", "text": "Jiquani's Machinarium: kill Blackjaw, the Remnant for +10% fire resistance.", "notes": ["Place the Small Soul Core in a Stone Altar to open the boss entrance."], "tags": ["Resistance"] },
+        { "id": "a3-vault", "text": "The Molten Vault: kill Mektul, the Forgemaster and talk to Oswald to unlock the Reforging Bench.", "tags": ["Other"] },
+        { "id": "a3-aggorat", "text": "Aggorat: sacrifice a Sacrificial Heart at the altar for +2 passive skill points.", "notes": ["The heart drops from enemies in Aggorat or Utzaal."], "tags": ["Passive"] }
+      ]
+    },
+    {
+      "title": "Act 4",
+      "summary": "+4 passive skill points, +5% maximum mana, three attribute or resistance choices, and a flask recovery choice.",
+      "steps": [
+        { "id": "a4-journeys-end", "text": "Journey's End: kill Omniphobia, Fear Manifest (Dark Mists) for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a4-hinekora", "text": "Eye of Hinekora: pay your respects at the Silent Hall for +5% maximum mana.", "tags": ["Other"] },
+        { "id": "a4-halls", "text": "Halls of the Dead: complete 3 trials for 3 tattoos (each choice is permanent).", "notes": ["Tawhoa's Test: +5 dexterity or +5% lightning resistance.", "Tasalio's Test: +5 intelligence or +5% cold resistance.", "Ngamahu's Test: +5 strength or +5% fire resistance."], "tags": ["Resistance"] },
+        { "id": "a4-ancestors", "text": "Trial of the Ancestors: kill Yama the White and speak to Hinekora for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "a4-prison", "text": "Abandoned Prison: choose a bonus at the Goddess of Justice (swappable).", "notes": ["30% increased mana recovery from flasks.", "30% increased life recovery from flasks."], "tags": ["Life"] },
+        { "id": "a4-tip", "text": "Tip: bring the Shark Fin (Great White One, Whakapanu Island) to Kaimana for an Uncut Skill, Spirit or Support Gem.", "tags": ["Other"] }
+      ]
+    },
+    {
+      "title": "Interlude 1: The Curse of Holten",
+      "summary": "+2 passive skill points.",
+      "steps": [
+        { "id": "i1-wolvenhold", "text": "Wolvenhold: kill Oswin, the Dread Warden for +2 passive skill points.", "tags": ["Passive"] }
+      ]
+    },
+    {
+      "title": "Interlude 2: The Stolen Barya",
+      "summary": "+2 passive skill points, +5% maximum life and a bonus of your choice.",
+      "steps": [
+        { "id": "i2-clearing", "text": "Clearing the Way: kill Akthi and Anundr, then talk to Risu for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "i2-khari", "text": "The Khari Crossing: use the Molten One's Gift in the Skullmaw Stairway for +5% maximum life.", "tags": ["Life"] },
+        { "id": "i2-qimah", "text": "Qimah: choose a bonus at the Seven Pillars (swappable).", "notes": ["+5 to all attributes", "+5% to all elemental resistances", "12% increased cooldown recovery rate", "3% increased movement speed", "20% increased presence area of effect", "15% increased global defences", "5% increased experience gain (warning: inverts the other bonuses)"], "tags": ["Resistance"] }
+      ]
+    },
+    {
+      "title": "Interlude 3: Doryani's Contingency",
+      "summary": "+4 passive skill points and +40 spirit.",
+      "steps": [
+        { "id": "i3-kriar-village", "text": "Kriar Village: kill Lythara, the Wayward Spear for +40 spirit (100 spirit total by now).", "tags": ["Spirit"] },
+        { "id": "i3-kriar-peaks", "text": "Kriar Peaks: talk to Elder Madox for a free unique item (you can pick only one).", "tags": ["Other"] },
+        { "id": "i3-howling", "text": "Howling Caves: kill the Abominable Yeti for +2 passive skill points.", "tags": ["Passive"] },
+        { "id": "i3-kingsmarch", "text": "Kingsmarch: talk to the Hooded One after the interludes (Siege of Oriath) for +2 passive skill points.", "tags": ["Passive"] }
+      ]
+    }
+  ]
+}

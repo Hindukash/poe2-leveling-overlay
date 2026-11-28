@@ -1,0 +1,6 @@
+node_modules/
+dist/
+renderer/js/
+release/
+smoke-out/
+*.log
