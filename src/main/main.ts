@@ -19,6 +19,11 @@ const PRELOAD = path.join(__dirname, 'preload.js');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
+// On some Windows PCs (often with NVIDIA cards) transparent windows draw a solid black
+// background while GPU acceleration is on (electron/electron#40515), so background opacity
+// does nothing. The overlay is just text and a few shapes, so software rendering is plenty.
+app.disableHardwareAcceleration();
+
 let store: SettingsStore;
 let overlay: BrowserWindow | null = null;
 let treeWin: BrowserWindow | null = null;
