@@ -37,7 +37,7 @@ export interface Appearance {
   textOutline: boolean;   // dark outline behind text for readability
   boldText: boolean;
   compact: boolean;
-  typeColors: boolean;    // colour-code steps by type
+  typeRingColors: boolean; // colour step rings by step type (off = all the same colour)
   cornerRadius: number;
 }
 

@@ -8,7 +8,7 @@ let stPendingAppearance: Partial<Appearance> = {};
 const ST_FONTS = ['Segoe UI', 'Verdana', 'Tahoma', 'Arial', 'Calibri', 'Trebuchet MS', 'Georgia', 'Consolas', 'Bahnschrift'];
 const ST_RANGES: (keyof Appearance)[] = ['fontSize', 'lineHeight', 'bgOpacity', 'windowOpacity', 'cornerRadius'];
 const ST_COLORS: (keyof Appearance)[] = ['textColor', 'mutedColor', 'accentColor', 'currentColor', 'bgColor'];
-const ST_CHECKS: (keyof Appearance)[] = ['textOutline', 'boldText', 'compact', 'typeColors'];
+const ST_CHECKS: (keyof Appearance)[] = ['textOutline', 'boldText', 'compact', 'typeRingColors'];
 const ST_GUIDE_CHECKS = ['autoAdvance', 'catchUp', 'showHints', 'showOptional', 'showCompleted', 'record'];
 const ST_HOTKEY_LABELS: Record<string, string> = {
   toggleOverlay: 'Show / hide overlay',
@@ -146,10 +146,6 @@ async function stInit() {
     const el = $(`#g-${key}`) as HTMLInputElement;
     el.onchange = () => patch({ guide: { [key]: el.checked } });
   }
-  ($('#g-upcomingCount') as HTMLInputElement).onchange = (e) => {
-    const n = Math.max(1, Math.min(60, parseInt((e.target as HTMLInputElement).value, 10) || 8));
-    patch({ guide: { upcomingCount: n } });
-  };
   stFillActs();
   const actSel = $('#g-act') as HTMLSelectElement;
   actSel.onchange = () => api.invoke('guide:setAct', parseInt(actSel.value, 10));
@@ -311,8 +307,6 @@ function stRender() {
 
   // Guide
   for (const key of ST_GUIDE_CHECKS) ($(`#g-${key}`) as HTMLInputElement).checked = !!(s.guide as any)[key];
-  const up = $('#g-upcomingCount') as HTMLInputElement;
-  if (document.activeElement !== up) up.value = String(s.guide.upcomingCount);
   ($('#g-act') as HTMLSelectElement).value = String(s.guide.currentAct);
 
   // Guide source + recording

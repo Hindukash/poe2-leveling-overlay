@@ -4,7 +4,7 @@ interface Appearance {
   preset: string; fontFamily: string; fontSize: number; lineHeight: number;
   textColor: string; mutedColor: string; accentColor: string; currentColor: string;
   bgColor: string; bgOpacity: number; windowOpacity: number;
-  textOutline: boolean; boldText: boolean; compact: boolean; typeColors: boolean; cornerRadius: number;
+  textOutline: boolean; boldText: boolean; compact: boolean; typeRingColors: boolean; cornerRadius: number;
 }
 interface GuideStep { id: string; type: string; zone: string; zoneId: string; nextZoneId?: string; description: string; hint?: string; reward?: string; optionalNote?: string; layoutTip?: string }
 interface GuideAct { actNumber: number; actName: string; steps: GuideStep[] }
@@ -80,7 +80,7 @@ function applyAppearance(a: Appearance, target: HTMLElement = document.body) {
     : 'none');
   target.style.opacity = String(Math.max(20, a.windowOpacity) / 100);
   target.classList.toggle('compact', a.compact);
-  target.classList.toggle('no-type-colors', !a.typeColors);
+  target.classList.toggle('no-type-colors', !a.typeRingColors);
 }
 
 /**

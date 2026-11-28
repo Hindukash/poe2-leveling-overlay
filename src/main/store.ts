@@ -7,25 +7,25 @@ export const APPEARANCE_PRESETS: Record<string, Omit<Appearance, 'preset'>> = {
     fontFamily: 'Segoe UI', fontSize: 15, lineHeight: 1.4,
     textColor: '#f2efe6', mutedColor: '#b9b3a3', accentColor: '#d9a441', currentColor: '#ffd36b',
     bgColor: '#101014', bgOpacity: 82, windowOpacity: 100,
-    textOutline: false, boldText: false, compact: false, typeColors: true, cornerRadius: 8,
+    textOutline: false, boldText: false, compact: false, typeRingColors: false, cornerRadius: 8,
   },
   'High contrast': {
     fontFamily: 'Segoe UI', fontSize: 18, lineHeight: 1.45,
     textColor: '#ffffff', mutedColor: '#e0e0e0', accentColor: '#ffcc00', currentColor: '#00e5ff',
     bgColor: '#000000', bgOpacity: 92, windowOpacity: 100,
-    textOutline: true, boldText: true, compact: false, typeColors: true, cornerRadius: 6,
+    textOutline: true, boldText: true, compact: false, typeRingColors: false, cornerRadius: 6,
   },
   Minimal: {
     fontFamily: 'Segoe UI', fontSize: 14, lineHeight: 1.3,
     textColor: '#ffffff', mutedColor: '#cfcfcf', accentColor: '#9ad0ff', currentColor: '#ffe08a',
     bgColor: '#000000', bgOpacity: 35, windowOpacity: 100,
-    textOutline: true, boldText: false, compact: true, typeColors: false, cornerRadius: 4,
+    textOutline: true, boldText: false, compact: true, typeRingColors: false, cornerRadius: 4,
   },
   'Large print': {
     fontFamily: 'Verdana', fontSize: 22, lineHeight: 1.5,
     textColor: '#fffbea', mutedColor: '#e8dfc4', accentColor: '#ffb84d', currentColor: '#ffe600',
     bgColor: '#0b0b0b', bgOpacity: 90, windowOpacity: 100,
-    textOutline: true, boldText: true, compact: false, typeColors: true, cornerRadius: 8,
+    textOutline: true, boldText: true, compact: false, typeRingColors: false, cornerRadius: 8,
   },
 };
 

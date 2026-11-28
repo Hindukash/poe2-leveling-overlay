@@ -2,7 +2,7 @@
 
 let ovStatic: StaticData;
 let ovSnap: Snapshot;
-let ovExpanded = false;   // "show more steps"
+const ovOpenZones = new Set<string>(); // later zones opened in the route list
 let ovNoteIndex = 0;
 let ovShowAllRewards = false;
 
@@ -55,7 +55,7 @@ function ovOnContentClick(e: MouseEvent) {
   const act = el.dataset.action;
   const arg = el.dataset.arg;
   if (act === 'step' && arg) api.invoke('guide:toggleStep', arg);
-  if (act === 'more') { ovExpanded = !ovExpanded; ovRender(); }
+  if (act === 'zone' && arg) { if (ovOpenZones.has(arg)) ovOpenZones.delete(arg); else ovOpenZones.add(arg); ovRender(); }
   if (act === 'quest' && arg) api.invoke('quests:toggle', arg);
   if (act === 'allRewards') { ovShowAllRewards = !ovShowAllRewards; ovRender(); }
   if (act === 'import') api.invoke('window:openSettings', 'builds');
@@ -130,6 +130,29 @@ function ovRenderCharMenu() {
   }).join('') + '<hr><button data-char="__new">+ New character</button><button data-char="__manage">Manage characters…</button>';
 }
 
+const OV_ICON: Record<string, string> = {
+  kill_boss: '<svg viewBox="0 0 24 24" aria-label="Boss"><path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.2 4 3 5v3h8v-3c1.8-1 3-2.6 3-5a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.4"/><circle cx="14.5" cy="10.5" r="1.4"/><path d="M10 18v3M14 18v3"/></svg>',
+  waypoint: '<svg viewBox="0 0 24 24" aria-label="Waypoint"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+};
+
+/** One step row: ring, text, a small icon for bosses and waypoints, reward and hints underneath. */
+function ovStepHtml(st: GuideStep, done: Set<string>, current: boolean): string {
+  const g = ovSnap.settings.guide;
+  const type = ovStatic.stepTypes[st.type];
+  const cls = ['step', done.has(st.id) ? 'done' : '', current ? 'current' : '', st.type === 'optional' ? 'optional' : ''].join(' ');
+  const sub = [g.showHints && st.hint, g.showHints && st.optionalNote, g.showHints && st.layoutTip].filter(Boolean).map((t) => esc(t)).join('<br>');
+  return `<div class="${cls}" data-action="step" data-arg="${esc(st.id)}">
+    <span class="mark" style="--type:${esc(type?.color || '')}" title="${esc(type?.label || st.type)}"></span>
+    <span class="text"><span class="desc">${esc(st.description)}</span>${OV_ICON[st.type] ? `<span class="ticon">${OV_ICON[st.type]}</span>` : ''}
+      ${st.reward ? `<div class="reward">${esc(st.reward)}</div>` : ''}
+      ${sub ? `<div class="sub">${sub}</div>` : ''}</span>
+  </div>`;
+}
+
+/**
+ * The route: the current zone's steps on a thin line, every later zone as one row with its
+ * step count (click to open it). Earlier zones only show when "steps I've done" is on.
+ */
 function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
   if (!act) return '<div class="empty">No guide data.</div>';
   const g = ovSnap.settings.guide;
@@ -137,35 +160,33 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
   const currentIdx = steps.findIndex((st) => !done.has(st.id));
   if (currentIdx === -1) {
     const next = ovStatic.acts[g.currentAct + 1];
-    return `<div class="empty">Act complete! ${next ? `Next: ${esc(next.actName)}. It switches over when you enter the first zone, or use › above.` : 'That was the last act. Good luck in the endgame!'}</div>`;
+    return `<div class="empty">Act complete. ${next ? `Next: ${esc(next.actName)}. It switches over when you enter the first zone, or use › above.` : 'That was the last act. Good luck in the endgame.'}</div>`;
   }
-  const start = g.showCompleted ? 0 : currentIdx;
-  const limit = ovExpanded ? steps.length : currentIdx + Math.max(1, g.upcomingCount);
-  const shown = steps.slice(start, Math.min(steps.length, limit));
-  const here = ovSnap.settings.lastZone?.id;
+  // Group consecutive steps by zone (the route can revisit a zone later, which is a new group).
+  const groups: { key: string; zone: string; steps: GuideStep[] }[] = [];
+  steps.forEach((st, i) => {
+    const last = groups[groups.length - 1];
+    if (last && last.zone === st.zone) last.steps.push(st);
+    else groups.push({ key: `${st.zone}#${i}`, zone: st.zone, steps: [st] });
+  });
+  const current = steps[currentIdx];
+  const curGroup = groups.findIndex((gr) => gr.steps.includes(current));
 
   let html = '';
-  let lastZone = '';
-  for (const st of shown) {
-    if (st.zone !== lastZone) {
-      lastZone = st.zone;
-      const isHere = here && st.zoneId.toLowerCase() === here;
-      html += `<div class="zone-head${isHere ? ' here' : ''}">${esc(st.zone)}</div>`;
+  groups.forEach((gr, gi) => {
+    const left = gr.steps.filter((st) => !done.has(st.id)).length;
+    if (gi === curGroup) {
+      const shown = g.showCompleted ? gr.steps : gr.steps.filter((st) => !done.has(st.id));
+      html += `<div class="zone-head here">${esc(gr.zone)}</div><div class="route">${shown.map((st) => ovStepHtml(st, done, st === current)).join('')}</div>`;
+      return;
     }
-    const type = ovStatic.stepTypes[st.type];
-    const cls = ['step', done.has(st.id) ? 'done' : '', st === steps[currentIdx] ? 'current' : ''].join(' ');
-    const sub = [g.showHints && st.hint, g.showHints && st.optionalNote, g.showHints && st.layoutTip].filter(Boolean).map((t) => esc(t)).join('<br>');
-    html += `<div class="${cls}" data-action="step" data-arg="${esc(st.id)}">
-      <span class="mark" style="--type:${esc(type?.color || '')}" title="${esc(type?.label || st.type)}"></span>
-      <span class="text"><span class="desc">${esc(st.description)}</span>
-        ${st.reward ? `<div class="reward">${esc(st.reward)}</div>` : ''}
-        ${sub ? `<div class="sub">${sub}</div>` : ''}</span>
-    </div>`;
-  }
-  const remaining = steps.length - Math.min(steps.length, limit);
-  if (remaining > 0 || ovExpanded) {
-    html += `<button class="more" data-action="more">${ovExpanded ? 'Show fewer steps' : `Show ${remaining} more steps`}</button>`;
-  }
+    if (gi < curGroup && !g.showCompleted && left === 0) return;
+    const open = ovOpenZones.has(gr.key);
+    const count = gi < curGroup && left === 0 ? 'done' : `${left} step${left === 1 ? '' : 's'}`;
+    html += `<button class="zone-row${open ? ' open' : ''}${gi < curGroup ? ' past' : ''}" data-action="zone" data-arg="${esc(gr.key)}">
+      <span class="chev">›</span><span class="zname">${esc(gr.zone)}</span><span class="zcount">${count}</span></button>`;
+    if (open) html += `<div class="route sub-route">${gr.steps.map((st) => ovStepHtml(st, done, false)).join('')}</div>`;
+  });
   return html;
 }
 

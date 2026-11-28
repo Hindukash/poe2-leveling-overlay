@@ -78,12 +78,12 @@ input[type=color] { width: 44px; height: 26px; border: none; background: none; p
 .pv-body { padding: 4px 10px 10px; }
 .pv-zone { margin: 6px 0 2px; font-size: 0.85em; color: var(--muted); }
 .pv-step { display: flex; gap: 8px; align-items: flex-start; padding: 3px 4px; }
-.pv-step .mark { flex: 0 0 auto; width: 0.85em; height: 0.85em; margin-top: 0.3em; border-radius: 50%; border: 1.5px solid var(--type, var(--muted)); }
-.preview.no-type-colors .pv-step .mark { --type: var(--muted) !important; }
-.pv-step.current .mark { border-color: var(--current); box-shadow: inset 0 0 0 0.18em var(--bg-solid, #1b1b1f), inset 0 0 0 1em var(--current); }
+.pv-step .mark { flex: 0 0 auto; width: 0.85em; height: 0.85em; margin-top: 0.3em; border-radius: 50%; border: 1.5px solid var(--muted); }
+.preview:not(.no-type-colors) .pv-step .mark { border-color: var(--type, var(--muted)); }
+.preview .pv-step.current .mark { border-color: var(--current); box-shadow: inset 0 0 0 0.18em var(--bg-solid, #1b1b1f), inset 0 0 0 1em var(--current); }
 .pv-step.current .desc { color: var(--current); font-weight: 600; }
 .pv-step.done { color: var(--muted); text-decoration: line-through; }
-.pv-step.done .mark { border-color: var(--accent); background: var(--accent); }
+.preview .pv-step.done .mark { border-color: var(--accent); background: var(--accent); }
 .preview .p-sub { color: var(--muted); font-size: 0.85em; }
 .preview .p-reward { color: var(--accent); font-size: 0.85em; }
 .preview.compact .p-sub { display: none; }
