@@ -8,19 +8,34 @@ html, body {
 button { font: inherit; color: inherit; text-shadow: inherit; cursor: pointer; }
 
 .panel {
-  position: absolute; inset: 0; display: flex; flex-direction: column;
+  position: absolute; inset: 0; display: flex; flex-direction: row;
   background: var(--bg); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius);
   overflow: hidden;
 }
 .drag { -webkit-app-region: drag; }
 .nodrag, .drag button { -webkit-app-region: no-drag; }
 
-header { padding: 6px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+/* Side rail: sections on top, tools at the bottom. The rail doubles as a drag handle. */
+.rail { flex: 0 0 auto; width: 2.5em; display: flex; flex-direction: column; align-items: stretch;
+  padding: 6px 0; background: rgba(255, 255, 255, 0.05); border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.rail .tabs, .rail .tools { display: flex; flex-direction: column; gap: 2px; }
+.rail button { position: relative; background: transparent; border: none; color: var(--muted);
+  height: 2.3em; display: flex; align-items: center; justify-content: center; padding: 0; }
+.rail button svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rail button:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.rail button:focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+.rail .tabs button.active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.rail .tabs button.active::before { content: ''; position: absolute; left: 0; top: 0.4em; bottom: 0.4em; width: 2px; background: var(--accent); }
+.rail #btnHide:hover { color: #ff7a7a; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+
+header { padding: 6px 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .row { display: flex; align-items: center; gap: 6px; }
 .row.meta { font-size: 0.85em; margin-top: 2px; }
+.row.meta .zone { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spacer { flex: 1; }
 .muted { color: var(--muted); }
-.act-title { font-weight: 600; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-title { flex: 1; min-width: 0; font-weight: 600; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon {
   background: transparent; border: 1px solid transparent; border-radius: 4px;
   min-width: 1.6em; height: 1.6em; padding: 0 4px; line-height: 1;
@@ -30,34 +45,32 @@ header { padding: 6px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
 .progress { height: 3px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; margin: 6px 0 4px; }
 .progress div { height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
 
-.tabs { display: flex; gap: 2px; }
-.tabs button {
-  flex: 1; background: transparent; border: none; border-bottom: 2px solid transparent;
-  padding: 4px 2px; font-size: 0.85em; color: var(--muted);
-}
-.tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
 
-.rec { color: #ff5a5a; font-size: 0.8em; font-weight: 600; }
+.rec { align-self: center; width: 0.6em; height: 0.6em; margin-bottom: 8px; border-radius: 50%; background: #ff5a5a; }
 .banner { padding: 4px 8px; font-size: 0.8em; background: rgba(200, 120, 40, 0.25); }
 .banner.ok { background: rgba(60, 160, 90, 0.25); }
 .hidden { display: none !important; }
 
-.content { flex: 1; overflow-y: auto; padding: 6px 8px 14px; }
+.content { flex: 1; overflow-y: auto; padding: 6px 10px 14px; }
 .content::-webkit-scrollbar { width: 6px; }
 .content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 3px; }
 
 /* Guide */
-.zone-head { margin: 8px 0 2px; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.zone-head { margin: 10px 0 2px; font-size: 0.85em; color: var(--muted); }
 .zone-head.here { color: var(--accent); }
-.step { display: flex; gap: 6px; align-items: flex-start; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
+/* Steps: a status ring (done / current / upcoming, tinted by step type) and the text. */
+.step { display: flex; gap: 8px; align-items: flex-start; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
 .step:hover { background: rgba(255, 255, 255, 0.06); }
-.step .dot { flex: 0 0 auto; width: 0.55em; height: 0.55em; border-radius: 50%; margin-top: 0.5em; background: var(--muted); }
-.no-type-colors .step .dot { background: var(--muted) !important; }
-.step .box { flex: 0 0 auto; width: 0.95em; height: 0.95em; margin-top: 0.25em; border: 1px solid var(--muted); border-radius: 3px; }
-.step.done { opacity: 0.45; }
-.step.done .box { background: var(--accent); border-color: var(--accent); }
-.step.current { background: rgba(255, 255, 255, 0.08); outline: 1px solid var(--current); }
-.step.current .desc { color: var(--current); }
+.step .mark { flex: 0 0 auto; width: 0.85em; height: 0.85em; margin-top: 0.3em; border-radius: 50%;
+  border: 1.5px solid var(--type, var(--muted)); }
+.no-type-colors .step .mark { --type: var(--muted) !important; }
+.step.current .mark { border-color: var(--current); box-shadow: inset 0 0 0 0.18em var(--bg-solid, #1b1b1f), inset 0 0 0 1em var(--current); }
+.step.done .mark { border-color: var(--accent); background: var(--accent); }
+.step.done .mark::after { content: ''; display: block; width: 0.22em; height: 0.42em; margin: 0.08em 0 0 0.24em;
+  border: solid var(--bg-solid, #1b1b1f); border-width: 0 0.12em 0.12em 0; transform: rotate(45deg); }
+.step.done .desc { color: var(--muted); text-decoration: line-through; }
+.step.done .reward, .step.done .sub { display: none; }
+.step.current .desc { color: var(--current); font-weight: 600; }
 .step .sub { font-size: 0.85em; color: var(--muted); }
 .step .reward { font-size: 0.85em; color: var(--accent); }
 .more { display: block; width: 100%; margin-top: 6px; background: transparent; border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 4px; padding: 3px; color: var(--muted); }
@@ -89,6 +102,7 @@ header { padding: 6px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
 .qnote { font-size: 0.85em; color: var(--muted); margin: 0 0 0 1.5em; }
 
 .compact header { padding: 3px 6px 0; }
+.compact .rail { width: 2.1em; }
 .compact .row.meta { display: none; }
 .compact .step { padding: 1px 3px; }
 .compact .step .sub { display: none; }
@@ -98,9 +112,9 @@ header { padding: 6px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
   background: linear-gradient(135deg, transparent 55%, rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0.35) 65%, transparent 65%, transparent 75%, rgba(255, 255, 255, 0.35) 75%); }
 
 /* Character picker */
-.charbtn { background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 4px; color: var(--muted); font-size: 1em; }
+.charbtn { flex: 0 1 auto; min-width: 0; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 4px; color: var(--muted); font-size: 1em; }
 .charbtn:hover { border-color: rgba(255, 255, 255, 0.25); color: var(--text); }
-.charmenu { position: absolute; right: 8px; top: 3.6em; z-index: 10; min-width: 60%; max-height: 70%; overflow-y: auto;
+.charmenu { position: absolute; right: 8px; top: 2.4em; z-index: 10; min-width: 60%; max-height: 70%; overflow-y: auto;
   background: var(--bg-solid); border: 1px solid var(--accent); border-radius: 6px; padding: 4px; font-size: 0.9em; }
 .charmenu button { display: block; width: 100%; text-align: left; background: transparent; border: none; border-radius: 4px; padding: 4px 6px; }
 .charmenu button:hover { background: rgba(255, 255, 255, 0.08); }

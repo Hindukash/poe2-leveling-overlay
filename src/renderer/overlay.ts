@@ -20,7 +20,7 @@ async function ovInit() {
   $('#btnTree').onclick = () => api.invoke('window:toggleTree');
   $('#btnSettings').onclick = () => api.invoke('window:openSettings');
   $('#btnHide').onclick = () => api.invoke('window:hideOverlay');
-  document.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => {
+  document.querySelectorAll<HTMLButtonElement>('.rail .tabs button').forEach((b) => {
     b.onclick = () => api.invoke('settings:patch', { overlayTab: b.dataset.tab });
   });
 
@@ -84,16 +84,16 @@ function ovRender() {
   const done = new Set(s.guide.completed);
   $('#actTitle').textContent = act ? actLabel(act) : '';
   $('#recDot').classList.toggle('hidden', !s.guide.record);
-  $('#zoneLabel').textContent = s.lastZone ? `📍 ${s.lastZone.name}` : 'Waiting for zone…';
+  $('#zoneLabel').textContent = s.lastZone ? s.lastZone.name : 'Waiting for zone…';
   $('#charBtn').textContent = s.activeCharacterId
-    ? `👤 ${charName(s.character)}${s.character.level > 1 ? ` · Lv ${s.character.level}` : ''} ▾`
-    : '👤 No character ▾';
+    ? `${charName(s.character)}${s.character.level > 1 ? `, level ${s.character.level}` : ''} ▾`
+    : 'No character ▾';
   if (!$('#charMenu').classList.contains('hidden')) ovRenderCharMenu();
   const total = act?.steps.length || 1;
   const doneCount = act ? act.steps.filter((st) => done.has(st.id)).length : 0;
   ($('#progressBar') as HTMLElement).style.width = `${Math.round((doneCount / total) * 100)}%`;
 
-  document.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === s.overlayTab));
+  document.querySelectorAll<HTMLButtonElement>('.rail .tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === s.overlayTab));
 
   const banner = $('#banner');
   const messages: string[] = [];
@@ -107,7 +107,7 @@ function ovRender() {
   const content = $('#content');
   if (s.overlayTab === 'guide' && !s.activeCharacterId) content.innerHTML = `<div class="empty">No character loaded.<br><br>
     <b>New character:</b> just start playing. It's picked up when you arrive in The Riverbank, and named at your first level-up.<br><br>
-    <b>Existing character:</b> pick it from 👤 above, or keep playing and it's picked up at its next level-up.</div>`;
+    <b>Existing character:</b> pick it from the character menu above, or keep playing and it's picked up at its next level-up.</div>`;
   else if (s.overlayTab === 'guide') content.innerHTML = ovGuideHtml(act, done);
   else if (s.overlayTab === 'gems') content.innerHTML = ovGemsHtml();
   else if (s.overlayTab === 'notes') content.innerHTML = ovNotesHtml();
@@ -150,16 +150,15 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
     if (st.zone !== lastZone) {
       lastZone = st.zone;
       const isHere = here && st.zoneId.toLowerCase() === here;
-      html += `<div class="zone-head${isHere ? ' here' : ''}">${isHere ? '📍 ' : ''}${esc(st.zone)}</div>`;
+      html += `<div class="zone-head${isHere ? ' here' : ''}">${esc(st.zone)}</div>`;
     }
     const type = ovStatic.stepTypes[st.type];
     const cls = ['step', done.has(st.id) ? 'done' : '', st === steps[currentIdx] ? 'current' : ''].join(' ');
     const sub = [g.showHints && st.hint, g.showHints && st.optionalNote, g.showHints && st.layoutTip].filter(Boolean).map((t) => esc(t)).join('<br>');
     html += `<div class="${cls}" data-action="step" data-arg="${esc(st.id)}">
-      <span class="box"></span>
-      <span class="dot" style="background:${esc(type?.color || '')}" title="${esc(type?.label || st.type)}"></span>
+      <span class="mark" style="--type:${esc(type?.color || '')}" title="${esc(type?.label || st.type)}"></span>
       <span class="text"><span class="desc">${esc(st.description)}</span>
-        ${st.reward ? `<div class="reward">🎁 ${esc(st.reward)}</div>` : ''}
+        ${st.reward ? `<div class="reward">${esc(st.reward)}</div>` : ''}
         ${sub ? `<div class="sub">${sub}</div>` : ''}</span>
     </div>`;
   }
@@ -236,7 +235,7 @@ function ovRewardsHtml(): string {
     html += `<div class="zone-head here">${esc(a.title)}</div><div class="qsum">${esc(a.summary)}</div>`;
     for (const st of a.steps) {
       html += `<div class="step ${checked.has(st.id) ? 'done' : ''}" data-action="quest" data-arg="${esc(st.id)}">
-        <span class="box"></span><span class="text"><span class="desc">${esc(st.text)}</span>
+        <span class="mark"></span><span class="text"><span class="desc">${esc(st.text)}</span>
         ${(st.notes || []).map((n) => `<div class="sub">• ${esc(n)}</div>`).join('')}</span></div>`;
     }
   });
