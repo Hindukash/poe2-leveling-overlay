@@ -174,7 +174,7 @@ function createOverlay() {
   const b = s.overlayBounds || { width: 380, height: 560, x: area.x + area.width - 400, y: area.y + 80 };
   overlay = new BrowserWindow({
     ...b, minWidth: 220, minHeight: 160,
-    frame: false, transparent: true, resizable: false, hasShadow: false,
+    frame: false, transparent: true, backgroundColor: '#00000000', resizable: false, hasShadow: false,
     skipTaskbar: true, focusable: false, // never steals keyboard focus from the game
     alwaysOnTop: true, show: false, webPreferences,
   });
@@ -197,7 +197,7 @@ function toggleTree() {
   const b = s.treeBounds || { width: 620, height: 620, x: area.x + 60, y: area.y + 80 };
   treeWin = new BrowserWindow({
     ...b, minWidth: 300, minHeight: 300,
-    frame: false, transparent: true, resizable: false, hasShadow: false,
+    frame: false, transparent: true, backgroundColor: '#00000000', resizable: false, hasShadow: false,
     skipTaskbar: true, focusable: false, alwaysOnTop: true, show: false, webPreferences,
   });
   keepOnTop(treeWin);
@@ -254,10 +254,16 @@ function setClickThrough(on: boolean) {
  *  result ourselves: 'resized' only fires for OS-driven resizes. The window stays
  *  non-resizable: making a transparent window resizable, even briefly, can break its
  *  transparency on Windows (solid background whatever the opacity setting). */
+const MIN_SIZE = { overlayBounds: [220, 160], treeBounds: [300, 300] } as const;
+
 function setWindowSize(win: BrowserWindow | null, width: number, height: number, key: 'overlayBounds' | 'treeBounds') {
   if (!win || win.isDestroyed()) return null;
   if (!Number.isFinite(width) || !Number.isFinite(height)) return win.getBounds();
-  const [minW, minH] = win.getMinimumSize();
+  // A non-resizable window on Windows can report (and enforce) its starting size as its
+  // minimum, which blocked shrinking. Set the real limits explicitly before resizing.
+  const [minW, minH] = MIN_SIZE[key];
+  win.setMinimumSize(minW, minH);
+  win.setMaximumSize(10000, 10000);
   const b = win.getBounds();
   win.setBounds({ x: b.x, y: b.y, width: Math.max(minW, Math.round(width)), height: Math.max(minH, Math.round(height)) });
   const nb = win.getBounds();
