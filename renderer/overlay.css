@@ -16,11 +16,17 @@ button { font: inherit; color: inherit; text-shadow: inherit; cursor: pointer; }
 .nodrag, .drag button { -webkit-app-region: no-drag; }
 
 /* Side rail: sections on top, tools at the bottom. The rail doubles as a drag handle. */
-.rail { flex: 0 0 auto; width: 2.5em; display: flex; flex-direction: column; align-items: stretch;
-  padding: 6px 0; background: rgba(255, 255, 255, 0.05); border-right: 1px solid rgba(255, 255, 255, 0.08); }
-.rail .tabs, .rail .tools { display: flex; flex-direction: column; gap: 2px; }
+.rail { flex: 0 0 auto; width: 2.5em; display: flex; flex-direction: column; align-items: stretch; overflow: hidden;
+  padding: 4px 0; background: rgba(255, 255, 255, 0.05); border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.rail .tabs, .rail .tools { flex: 0 1 auto; display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+/* Always-there move handle at the top of the rail (the rail itself is draggable too). */
+.rail .handle { flex: 0 0 auto; height: 1.4em; margin-bottom: 2px; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); opacity: 0.6; cursor: move; }
+.rail .handle:hover { opacity: 1; }
+.rail .handle svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+/* Buttons shrink on short windows so the rail never overflows. */
 .rail button { position: relative; background: transparent; border: none; color: var(--muted);
-  height: 2.3em; display: flex; align-items: center; justify-content: center; padding: 0; }
+  flex: 0 1 2.3em; height: 2.3em; min-height: 1.5em; display: flex; align-items: center; justify-content: center; padding: 0; }
 .rail button svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .rail button:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
 .rail button:focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
