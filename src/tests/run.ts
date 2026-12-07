@@ -281,6 +281,10 @@ async function main() {
     assert.strictEqual(s.characters.length, 1);
     assert.strictEqual(s.character.name, 'Gabor');
 
+    // Its next level-up (before any switch or restart) still counts as you, not a stranger.
+    assert.ok(!onLevelUp(s, 'Gabor', 'Witchhunter', 31));
+    assert.deepStrictEqual([s.characters.length, s.character.level, s.character.className], [1, 31, 'Witchhunter']);
+
     // A brand new character (level 2) is created and switched to, with fresh progress.
     assert.ok(onLevelUp(s, 'AltMonk', 'Monk', 2));
     assert.strictEqual(s.characters.length, 2);

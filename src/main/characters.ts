@@ -149,7 +149,10 @@ export function onLevelUp(s: Settings, name: string, className: string, level: n
     }
   }
 
-  if (active && !sameName(active.name, name)) {
+  // A character named by its first level-up has the name only in the live fields until the
+  // next switch or restart, so compare against the live name when the profile has none yet.
+  const activeName = active ? active.name || s.character.name : '';
+  if (active && !sameName(activeName, name)) {
     const known = s.characters.find((c) => sameName(c.name, name));
     if (known && !known.seenOnly) {
       switched = switchTo(s, known.id);
